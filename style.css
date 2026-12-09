@@ -55,3 +55,8 @@ button:hover {
 .cell.occupied {
     cursor: not-allowed;
 }
+
+.winning-cell {
+    background-color: #22c55e;
+    color: white;
+}

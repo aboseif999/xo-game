@@ -9,6 +9,7 @@ let gameActive = true;
 const cells = document.querySelectorAll(".cell");
 
 
+
 function handleCellClick(event) {
 
     const clickedCell = event.target;
@@ -20,8 +21,35 @@ function handleCellClick(event) {
     clickedCell.textContent = currentPlayer;
     clickedCell.classList.add("occupied");
 
+    // Check for winner
+    const winningCombination = checkWinner();
+
+    if (winningCombination) {
+        gameActive = false;
+
+        winningCombination.forEach(index => {
+            cells[index].classList.add("winning-cell");
+        });
+
+        alert(currentPlayer + " Wins!");
+        return;
+    }
+
+    // Check for draw
+    const isDraw = [...cells].every(
+        cell => cell.textContent !== ""
+    );
+
+    if (isDraw) {
+        gameActive = false;
+        alert("It's a Draw!");
+        return;
+    }
+
+    // Switch player
     currentPlayer = currentPlayer === "X" ? "O" : "X";
 }
+
 
 cells.forEach(cell => {
     cell.addEventListener("click", handleCellClick);

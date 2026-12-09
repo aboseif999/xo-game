@@ -1,4 +1,6 @@
-
+let scoreX = 0;
+let scoreO = 0;
+let draws = 0;
 // Current player
 let currentPlayer = "X";
 
@@ -9,7 +11,11 @@ let gameActive = true;
 const cells = document.querySelectorAll(".cell");
 
 
-
+function updateScore() {
+    document.getElementById("scoreX").textContent = scoreX;
+    document.getElementById("scoreO").textContent = scoreO;
+    document.getElementById("draws").textContent = draws;
+}
 function handleCellClick(event) {
 
     const clickedCell = event.target;
@@ -31,7 +37,14 @@ function handleCellClick(event) {
             cells[index].classList.add("winning-cell");
         });
 
-        alert(currentPlayer + " Wins!");
+        if (currentPlayer === "X") {
+    scoreX++;
+} else {
+    scoreO++;
+}
+
+updateScore();
+alert(currentPlayer + " Wins!");
         return;
     }
 
@@ -42,7 +55,9 @@ function handleCellClick(event) {
 
     if (isDraw) {
         gameActive = false;
-        alert("It's a Draw!");
+        draws++;
+updateScore();
+alert("It's a Draw!");
         return;
     }
 

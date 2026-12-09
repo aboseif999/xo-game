@@ -60,3 +60,14 @@ button:hover {
     background-color: #22c55e;
     color: white;
 }
+.scoreboard {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 20px;
+}
+
+.scoreboard p {
+    font-size: 24px;
+    font-weight: bold;
+}

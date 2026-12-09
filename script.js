@@ -18,6 +18,7 @@ function handleCellClick(event) {
     }
 
     clickedCell.textContent = currentPlayer;
+    clickedCell.classList.add("occupied");
 
     currentPlayer = currentPlayer === "X" ? "O" : "X";
 }

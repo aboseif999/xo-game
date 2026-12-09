@@ -104,4 +104,25 @@ function checkWinner() {
 
     return null;
 }
+function restartGame() {
+    cells.forEach(cell => {
+        cell.textContent = "";
+        cell.classList.remove("occupied", "winning-cell");
+    });
 
+    currentPlayer = "X";
+    gameActive = true;
+}
+
+function resetScore() {
+    scoreX = 0;
+    scoreO = 0;
+    draws = 0;
+
+    updateScore();
+    restartGame();
+}
+
+document.getElementById("restart").addEventListener("click", restartGame);
+
+document.getElementById("resetScore").addEventListener("click", resetScore);
